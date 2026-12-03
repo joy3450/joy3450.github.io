@@ -4,7 +4,7 @@
 
 網站：https://joy3450.github.io/phrase-bank/
 
-文法庫收錄英文與法文各 76 個主題，可從主題頁直接進入文法練功房。原始遊戲來自 [HsiaoLiang/phrase-bank](https://github.com/HsiaoLiang/phrase-bank)。
+文法庫收錄英文與法文各 76 個主題，可從主題頁直接進入文法練功房。
 
 ## 功能
 
