@@ -262,6 +262,7 @@ h1 b { color: var(--rust); font-weight: 400; margin-left: .015em; }
 summary { cursor: pointer; }
 summary::-webkit-details-marker { display: none; }
 .theme summary { list-style: none; display: flex; align-items: center; }
+.field-journal-link { margin: 0 0 1.5rem; }
 .field-section { background: #edf1e9; border-block: 1px solid #dce2d7; }
 .section-head { display: flex; align-items: end; justify-content: space-between; column-gap: 2.5rem; margin-bottom: 1.95rem; }
 .section-head>p { max-width: 37ch; color: var(--muted); }
@@ -634,6 +635,7 @@ textarea { resize: vertical; }
 
 <section class="field-section section" id="fieldwork"><div class="wrap">
   <div class="section-head"><h2><span data-l="en" lang="en">In the field</span><span data-l="zh" lang="zh-Hant">走進社區</span></h2><p><span data-l="en" lang="en">Three places where I’ve been a teacher, a listener and a guest.</span><span data-l="zh" lang="zh-Hant">三張合照，留下我在不同地方當老師、當聽眾，也當客人的日子。</span></p></div>
+  <p class="field-journal-link"><a class="button primary" href="#writing"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg><span data-l="zh" lang="zh-Hant">讀我在村子和學校裡的故事</span><span data-l="en" lang="en">Read my stories from villages and classrooms</span></a></p>
   <div class="field-grid"><article class="field-card">
       <button class="field-photo" type="button" data-photo="thai" aria-label="放大照片。帕黨村培英中學初中部的學生。" data-label-en="View photo. Junior secondary students at Pei Ying Chinese School." data-label-zh="放大照片。帕黨村培英中學初中部的學生。">
         <img id="photo-thai" src="assets/f016984ca082b3567af3a6da.webp" alt="帕黨村培英中學初中部的學生。" data-alt-en="Junior secondary students at Pei Ying Chinese School." data-alt-zh="帕黨村培英中學初中部的學生。" width="1697" height="955" loading="lazy">
@@ -703,7 +705,7 @@ textarea { resize: vertical; }
   <div class="contact"><div><h2><span data-l="en" lang="en">Get in touch</span><span data-l="zh" lang="zh-Hant">和我聯絡</span></h2><p><span data-l="en" lang="en">I’d love to hear from people working in education, culture, strategy or analytics.</span><span data-l="zh" lang="zh-Hant">如果你也關心教育、文化、策略或資料分析，很期待和你聊聊。</span></p></div>
     <div class="contact-links"><a class="button primary" href="mailto:Joy0715kao@gmail.com"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg><span data-l="en" lang="en">Email Joy</span><span data-l="zh" lang="zh-Hant">寫信給我</span></a><a class="text-link" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/chao-yuan-kao-b67748251/">LinkedIn <svg class="icon " aria-hidden="true" focusable="false"><use href="#i-link"></use></svg></a><a class="text-link" target="_blank" rel="noopener noreferrer" href="https://github.com/joy3450">GitHub <svg class="icon " aria-hidden="true" focusable="false"><use href="#i-link"></use></svg></a></div>
   </div>
-  <div class="footer-base"><span>© 2026 Chao-Yuan (Joy) Kao</span><button type="button" id="editor-open" class="editor-link"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-pen"></use></svg><span data-l="en" lang="en">Content editor</span><span data-l="zh" lang="zh-Hant">內容管理</span></button></div>
+  <div class="footer-base"><span>© 2026 Chao-Yuan (Joy) Kao</span><button type="button" id="editor-open" class="editor-link" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-pen"></use></svg><span data-l="en" lang="en">Content editor</span><span data-l="zh" lang="zh-Hant">內容管理</span></button></div>
 </div></footer>
 
 <dialog class="dialog reader-dialog" id="reader" aria-labelledby="reader-title">
@@ -1548,10 +1550,12 @@ function portfolioIndexHTML(items, kind, figures) {
     studio.scrollTop=0; byId('title-'+formLanguage).focus({preventScroll:true});
   }
   function showAuthorLinks() {
+    if (location.protocol !== "file:") return;
+    byId("editor-open").hidden=false;
     for (const button of document.querySelectorAll('[data-author-add]')) button.hidden=false;
   }
   async function openEditor(kind) {
-    if (studio.open) return;
+    if (location.protocol !== "file:" || studio.open) return;
     enteredEditor=true; await restoreDraft(); renderPortfolio();
     if (kind) editingKind=kind;
     showAuthorLinks(); showList(); studio.showModal();
@@ -1721,7 +1725,7 @@ function portfolioIndexHTML(items, kind, figures) {
   route(false); trackSection();
   root.classList.add('interactive-ready');
   showAuthorLinks();
-  if (location.protocol==='file:' || start.has('edit')) {
+  if (location.protocol==='file:') {
     restoreDraft().then(()=>{ if (!enteredEditor) { renderPortfolio(); route(true); } });
   }
 })();
