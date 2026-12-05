@@ -671,6 +671,13 @@ textarea { resize: vertical; }
       <div class="field-copy"><p class="place"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg><span data-l="en" lang="en">Ban Pha Tang, Thailand</span><span data-l="zh" lang="zh-Hant">泰國清萊 · 帕黨村</span></p>
       <p class="small-caption"><span data-l="en" lang="en">Junior secondary students at Pei Ying Chinese School.</span><span data-l="zh" lang="zh-Hant">帕黨村培英中學初中部的學生。</span></p></div>
     </article><article class="field-card">
+      <button class="field-photo" type="button" data-photo="santisuk" aria-label="放大照片。新年前夕，我們走進深山，為佤族老兵爺爺們送來物資和紅包。" data-label-en="View photo. On the eve of the new year, we travelled deep into the mountains to bring supplies and red envelopes to the Wa veterans." data-label-zh="放大照片。新年前夕，我們走進深山，為佤族老兵爺爺們送來物資和紅包。">
+        <img id="photo-santisuk" src="assets/502ca8fd0fc2d42763893b66.jpg" alt="新年前夕，我們走進深山，為佤族老兵爺爺們送來物資和紅包。" data-alt-en="On the eve of the new year, we travelled deep into the mountains to bring supplies and red envelopes to the Wa veterans." data-alt-zh="新年前夕，我們走進深山，為佤族老兵爺爺們送來物資和紅包。" width="1476" height="1108" loading="lazy">
+        <span class="photo-expand"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-expand"></use></svg></span>
+      </button>
+      <div class="field-copy"><p class="place"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg><span data-l="en" lang="en">Ban Santisuk, Chiang Rai, Thailand</span><span data-l="zh" lang="zh-Hant">泰北清萊 · 永泰村（Ban Santisuk）</span></p>
+      <p class="small-caption"><span data-l="en" lang="en">On the eve of the new year, we travelled deep into the mountains to bring supplies and red envelopes to the Wa veterans.</span><span data-l="zh" lang="zh-Hant">新年前夕，我們走進深山，為佤族老兵爺爺們送來物資和紅包。</span></p></div>
+    </article><article class="field-card">
       <div class="bade-pair"><button class="field-photo" type="button" data-photo="bade" aria-label="放大照片。社員和八德榮家的長輩拿著手牌合影。" data-label-zh="放大照片。社員和八德榮家的長輩拿著手牌合影。" data-label-en="View photo. Volunteers and residents holding signs together at Bade Veterans Home."><img id="photo-bade" src="assets/52cc62b5efaae85a79ab1b98.jpg" alt="社員和八德榮家的長輩拿著手牌合影。" data-alt-zh="社員和八德榮家的長輩拿著手牌合影。" data-alt-en="Volunteers and residents holding signs together at Bade Veterans Home." width="1477" height="1108" loading="lazy"><span class="photo-expand"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-expand"></use></svg></span></button><button class="field-photo" type="button" data-photo="bade-portrait" aria-label="放大照片。在八德榮家，和長輩一起對鏡頭比讚。" data-label-zh="放大照片。在八德榮家，和長輩一起對鏡頭比讚。" data-label-en="View photo. A resident and a volunteer giving a thumbs-up at Bade Veterans Home."><img id="photo-bade-portrait" src="assets/ed9350d09443e4956fe16bbf.jpg" alt="在八德榮家，和長輩一起對鏡頭比讚。" data-alt-zh="在八德榮家，和長輩一起對鏡頭比讚。" data-alt-en="A resident and a volunteer giving a thumbs-up at Bade Veterans Home." width="1108" height="1477" loading="lazy"><span class="photo-expand"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-expand"></use></svg></span></button></div>
       <div class="field-copy"><p class="place"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg><span data-l="en" lang="en">Bade, Taiwan</span><span data-l="zh" lang="zh-Hant">台灣桃園 · 八德</span></p>
       <p class="small-caption"><span data-l="en" lang="en">Group photo and a moment with a resident at Bade Veterans Home.</span><span data-l="zh" lang="zh-Hant">在桃園八德榮家，和長輩們拍團體照，也一起對鏡頭比個讚。</span></p></div>
@@ -1379,7 +1386,7 @@ function portfolioIndexHTML(items, kind, figures) {
     if (currentRoute === location.hash && reader.open && !force) return;
     const section = match[1], key = match[2];
     let found = false;
-    if (section === 'fieldwork' && ['thai','bade','bade-portrait','namibia'].includes(key)) found = renderPhoto(key);
+    if (section === 'fieldwork' && ['thai','santisuk','bade','bade-portrait','namibia'].includes(key)) found = renderPhoto(key);
     else {
       const entry = catalogue.find(e => e.id === key && e.kind === (section === 'writing' ? 'story' : 'project'));
       if (entry) { renderReading(entry); found = true; }
